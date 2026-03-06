@@ -1,0 +1,14 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="Main DB"
+  DTS:DTSID="{3302CBE3-0C44-4990-BC98-F7FD73F67ED1}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=gpag7ej4m0.database.windows.net;User ID=migration_user;Initial Catalog=CincinnatiBell_2017-09-25;Provider=SQLNCLI11.1;Auto Translate=False;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAADWUw0ibTEash0OmkkMOkAAAAAACAAAAAAADZgAAwAAAABAAAADs7iV6ysLoCiZFpjVuosJGAAAAAASAAACgAAAAEAAAAL+OPz2x3URKL+kBF5Sk/i94AAAAdQKGb/85TgJ9W+h9aSXw7UWFIbQs4vX+HRo0tun22t8o+KcntYFmALv6lx3VY+3g9inSaMmjbxVOjKxMNfio9b6khvNV+9y4oWPj5nRv820zfjoyFv+QZGaSmvu98xXyVKMDBNP/HA9ke2uKim9HeP+GXw2wUVuPFAAAAG5UlHekZhNhSZtZuVIwpBHvgO9l</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

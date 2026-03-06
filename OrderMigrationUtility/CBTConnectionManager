@@ -1,0 +1,14 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="smartgepqaus.database.windows.net.QC_CBT.QC_Smart_User"
+  DTS:DTSID="{721BD0AB-46F1-4950-9957-3848E54D8E92}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=smartgepqaus.database.windows.net;User ID=QC_Smart_User;Initial Catalog=QC_CBT;Provider=SQLNCLI11.1;Persist Security Info=True;Auto Translate=False;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAmPKqV7bsHUaaqgHa+zThrgAAAAACAAAAAAADZgAAwAAAABAAAAClGPZwdJIJvN0d1EnX0lJWAAAAAASAAACgAAAAEAAAAPdsSPdW34fEU8/l2a6VybB4AAAAU0qbNvUOl3R4Clx3aqKGf7NNJeX8GIDn97StV4CzGPhfBufibKS7cggxwJ3rZO12zdjJFY6xIh2b7fApgSS6g5bNjU8GC7K9Fhb2ueV2lNAwCDlaQM0sTN7QN1PPxGmukMW/0FyEvXKXdXwTGz+b/Xf08UgMYwqeFAAAAJz+ATKWdM8r1QPkBrC5Ri6JdJ6U</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

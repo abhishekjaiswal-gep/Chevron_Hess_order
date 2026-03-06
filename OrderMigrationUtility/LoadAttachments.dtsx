@@ -1,0 +1,147 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="2/12/2019 5:16:16 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="USAZITTM02"
+  DTS:CreatorName="GEP\sboddu"
+  DTS:DTSID="{98BFC948-106B-484E-B54D-0CE7A097547C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="13.0.4561.14"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="LoadAttachments"
+  DTS:PackageType="5"
+  DTS:VersionBuild="80"
+  DTS:VersionGUID="{9B47FBF9-04A0-477C-99BF-BF8407CC8BB1}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[MainDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{935D7C13-404E-496E-808F-58B40CC38AAD}"
+      DTS:ObjectName="MainDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=gpag7ej4m0.database.windows.net;User ID=Migration_User;Initial Catalog=Chevron;Provider=SQLNCLI11.1;Persist Security Info=True;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2TdZHU1/WUyWPzBCPvSezgAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAB0WUKJn/kPCQPGid9H5OExAAAAAASAAACgAAAAEAAAAJJ5c+SPyeV+wnL6M85KWkIoAAAAulo3+970v7ApEkpKRK7ba0S8EhGSkPvbXyUcApQOAKFg5UkqhISJ8RQAAABrGHsmidqv5bCLb/4NCxbPb6WfBQ</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Migrate Comment Attachment Data"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{bd9e8c46-9957-4a04-b0f3-a4f06a820b8d}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Migrate Comment Attachment Data">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Migrate Comment Attachment Data\Load Header Level Comments And Attachments"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{ee69800e-eb35-477f-ae27-a076fcfd39b4}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load Header Level Comments And Attachments"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{935D7C13-404E-496E-808F-58B40CC38AAD}"
+              SQLTask:SqlStatementSource="       INSERT INTO dbo.COM_CommentGroup(GroupText,isDeleted,CreatedBy,DateCreated,ObjectType,ObjectID)&#xA;       SELECT * FROM (SELECT  DISTINCT &#xA;        GroupText = CASE WHEN ISNULL(CG.OBJECTID,'')&lt;&gt;'' THEN '' ELSE A.OrderNumber  END,IsDeleted=0,CreatedBy=D.Creator&#xA;       ,DateCreated=D.DateCreated,ObjectType='GEP.Cumulus.P2P.Order'&#xA;       ,ObjectID=A.OrderID--,A.CommentAccessTypeId,A.FileID&#xA;       FROM  DM_DOCUMENTS D&#xA;&#x9;   LEFT JOIN MGR_Generic_OrderCommentAttachment_DC A &#xA;&#x9;   ON D.DOCUMENTNUMBER=A.OrderNumber and D.isdeleted=0&#xA;&#x9;   LEFT JOIN COM_CommentGroup CG ON (CG.OBJECTID=A.OrderID  ) AND CG.ObjectType='GEP.Cumulus.P2P.Order'&#xA;&#x9;   AND CG.isdeleted=0&#xA;       WHERE  ISNULL(A.Comments,'')&lt;&gt;'' )AA WHERE ISNULL(AA.GroupText,'')&lt;&gt;'' AND ObjectType='GEP.Cumulus.P2P.Order' &#xA;       &#xA;&#xA;&#xA;       ----------------------------------------------------------------------------------------------------------------------&#xA;&#xA;       Declare @Comment Table     (CommentID INT,CreatedBy BIGINT,DateCreated DateTime,CommentAccessTypeId INT,FileID Int)&#xA;&#xA;       MERGE dbo.COM_COMMENT as T&#xA;       Using &#xA;       (&#xA;       SELECT &#xA;       CommentText=A.Comments,CommentGroupID=CG.CommentGroupID&#xA;       ,IsDeleted=0,DateCreated=A.CommentCreationDate,CreatedBy=A.CreatedBy&#xA;       ,CommentType=1,ParentCommentID=0,DateModified=A.CommentCreationDate&#xA;       ,ModifiedBy=A.CreatedBy,isSubmitted=1,isDeleteEnable=0,A.CommentAccessTypeId,A.FileID&#xA;       FROM  dbo.COM_CommentGroup CG&#xA;&#x9;   JOIN  MGR_Generic_OrderCommentAttachment_DC A&#xA;&#x9;   ON CG.ObjectID=A.OrderID  AND CG.isdeleted=0 AND CG.ObjectType='GEP.Cumulus.P2P.Order' &#xA;       ) AS S&#xA;       ON (T.CommentText = S.CommentText AND T.CommentGroupID = S.CommentGroupID AND T.isDeleted = S.isDeleted AND T.DateCreated = S.DateCreated&#xA;&#x9;       AND T.CreatedBy = S.CreatedBy AND T.CommentType = S.CommentType AND T.ParentCommentID = S.ParentCommentID AND T.DateModified = S.DateModified&#xA;&#x9;&#x9;   AND T.ModifiedBy = S.ModifiedBy AND T.isSubmitted = S.isSubmitted AND  T.isDeleteEnable = S.isDeleteEnable)&#xA;       WHEN NOT MATCHED&#xA;       THEN &#xA;       INSERT (CommentText,CommentGroupID,isDeleted,DateCreated,CreatedBy,CommentType&#xA;       ,ParentCommentID,DateModified,ModifiedBy,isSubmitted,isDeleteEnable)&#xA;       VALUES (S.CommentText,S.CommentGroupID,S.isDeleted,S.DateCreated,S.CreatedBy&#xA;       ,S.CommentType,S.ParentCommentID,S.DateModified,S.ModifiedBy,S.isSubmitted,S.isDeleteEnable)&#xA;       OUTPUT&#xA;       Inserted.CommentID,S.CreatedBy,S.DateCreated,S.CommentAccessTypeId,S.FileID&#xA;       INTO @Comment&#xA;       ;&#xA;&#xA;       ----------------------------------------------------------------------------------------------------------------------&#xA;&#xA;       INSERT INTO dbo.COM_COMMENTACCESS(CommentID,AccessType,CreatedBy,DateCreated)&#xA;       SELECT CommentID=C.CommentId,AccessType= C.CommentAccessTypeId,CreatedBy=C.CreatedBy,DateCreated=C.DateCreated&#xA;       FROM @Comment C &#xA;&#xA;       ----------------------------------------------------------------------------------------------------------------------&#xA;&#xA;    &#xA;       INSERT INTO dbo.COM_CommentAttachment(CommentID,FileID,CreatedBy,DateCreated,IsDeleted)&#xA;       SELECT CommentID,FileID,CreatedBy,DateCreated,0&#xA;       FROM @Comment C Where C.FileID &lt;&gt; 0&#xA;&#xA;       ----------------------------------------------------------------------------------------------------------------------&#xA;    --   select * from dbo.COM_CommentGroup CG&#xA;    --   select * from dbo.COM_COMMENT &#xA;    --   select * from COM_COMMENTACCESS&#xA;    --   select * from COM_CommentAttachment&#xA;       ----------------------------------------------------------------------------------------------------------------------&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Migrate Comment Attachment Data\Load Line Level Comments And Attachments"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{1CE4A768-2E85-4B52-993D-01935EF24CC3}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load Line Level Comments And Attachments"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{935D7C13-404E-496E-808F-58B40CC38AAD}"
+              SQLTask:SqlStatementSource="    &#xA;&#x9;   INSERT INTO dbo.COM_CommentGroup(GroupText,isDeleted,CreatedBy,DateCreated,ObjectType,ObjectID)&#xA;&#x9;   SELECT AA.* FROM (SELECT  DISTINCT&#xA;       GroupText = CASE WHEN ISNULL(CG.OBJECTID,'')&lt;&gt;'' THEN '' ELSE R.OrderNumber  END ,IsDeleted=0,CreatedBy=DM.Creator&#xA;       ,DateCreated=DM.DateCreated,ObjectType='GEP.Cumulus.P2P.Order.LineItem'&#xA;       ,ObjectID=R.OrderItemID&#xA;       FROM MGR_Generic_OrderLineLevelCommentAttachment_DC R &#xA;&#x9;   JOIN DM_DOCUMENTS DM ON DM.Documentcode=OrderID  and dm.isdeleted=0&#xA;&#x9;   LEFT JOIN COM_CommentGroup CG ON (CG.OBJECTID=R.OrderItemID OR CG.GROUPTEXT=R.OrderNumber) AND CG.ObjectType='GEP.Cumulus.P2P.Order.LineItem'&#xA;&#x9;   AND CG.isdeleted=0&#xA;       WHERE  ISNULL(R.Comments,'')&lt;&gt;'')AA WHERE ISNULL(AA.GroupText,'')&lt;&gt;'' AND ObjectType='GEP.Cumulus.P2P.Order.LineItem'  &#xA;  &#xA;       ----------------------------------------------------------------------------------------------------------------------&#xA;&#xA;       Declare @Comment Table     (CommentID INT,CreatedBy BIGINT,DateCreated DateTime,CommentAccessTypeId INT,FileID Int)&#xA;&#xA;       MERGE dbo.COM_COMMENT as T&#xA;       Using &#xA;       (&#xA;&#x9;    SELECT &#xA;        CommentText=R.Comments,CommentGroupID=CG.CommentGroupID&#xA;       ,IsDeleted=0,DateCreated=R.CommentCreationDate,CreatedBy=R.CreatedBy&#xA;       ,CommentType=1,ParentCommentID=0,DateModified=R.CommentCreationDate&#xA;       ,ModifiedBy=R.CreatedBy,isSubmitted=1,isDeleteEnable=0,R.CommentAccessTypeId,R.FileID&#xA;       FROM  dbo.COM_CommentGroup CG&#xA;&#x9;   JOIN  MGR_Generic_OrderLineLevelCommentAttachment_DC R&#xA;&#x9;   ON   R.OrderItemID=CG.OBJECTID  AND CG.isdeleted=0 AND CG.ObjectType='GEP.Cumulus.P2P.Order.LineItem'&#xA;&#xA;       ) AS S&#xA;       ON (T.CommentText =S.CommentText AND T.CommentGroupID =S.CommentGroupID AND T.isDeleted=S.isDeleted AND T.DateCreated=S.DateCreated AND T.CreatedBy=S.CreatedBy&#xA;&#x9;       AND T.CommentType=S.CommentType AND T.ParentCommentID =S.ParentCommentID AND T.DateModified =S.DateModified AND T.ModifiedBy =S.ModifiedBy&#xA;&#x9;&#x9;   AND T.isSubmitted =S.isSubmitted AND T.isDeleteEnable =S.isDeleteEnable)&#xA;       WHEN NOT MATCHED&#xA;       THEN &#xA;       INSERT (CommentText,CommentGroupID,isDeleted,DateCreated,CreatedBy,CommentType&#xA;       ,ParentCommentID,DateModified,ModifiedBy,isSubmitted,isDeleteEnable)&#xA;       VALUES (S.CommentText,S.CommentGroupID,S.isDeleted,S.DateCreated,S.CreatedBy&#xA;       ,S.CommentType,S.ParentCommentID,S.DateModified,S.ModifiedBy,S.isSubmitted,S.isDeleteEnable)&#xA;       OUTPUT&#xA;       Inserted.CommentID,S.CreatedBy,S.DateCreated,S.CommentAccessTypeId,S.FileID&#xA;       INTO @Comment&#xA;       ;&#xA;&#xA;       ----------------------------------------------------------------------------------------------------------------------&#xA;&#xA;       INSERT INTO COM_COMMENTACCESS(CommentID,AccessType,CreatedBy,DateCreated)&#xA;       SELECT CommentID=C.CommentId,AccessType= C.CommentAccessTypeId,CreatedBy=C.CreatedBy,DateCreated=C.DateCreated&#xA;       FROM @Comment C &#xA;&#xA;    ----------------------------------------------------------------------------------------------------------------------&#xA;    &#xA;       INSERT INTO COM_CommentAttachment(CommentID,FileID,CreatedBy,DateCreated,IsDeleted)&#xA;       SELECT CommentID,FileID,CreatedBy,DateCreated,0&#xA;       FROM @Comment C Where C.FileID &lt;&gt; 0&#xA;&#xA;       ----------------------------------------------------------------------------------------------------------------------&#xA;       --select * from dbo.COM_CommentGroup CG&#xA;       --select * from dbo.COM_COMMENT &#xA;       --select * from COM_COMMENTACCESS&#xA;    --select * from COM_CommentAttachment&#xA;       ----------------------------------------------------------------------------------------------------------------------" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Migrate Comment Attachment Data.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{A1932855-EC6E-4AB2-B6B1-1FD1C00E2EB0}"
+          DTS:From="Package\Migrate Comment Attachment Data\Load Header Level Comments And Attachments"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Migrate Comment Attachment Data\Load Line Level Comments And Attachments" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="304,42.4"
+          Id="Package\Migrate Comment Attachment Data\Load Header Level Comments And Attachments"
+          TopLeft="34.5,80" />
+        <NodeLayout
+          Size="288.8,41.6"
+          Id="Package\Migrate Comment Attachment Data\Load Line Level Comments And Attachments"
+          TopLeft="42,170" />
+        <EdgeLayout
+          Id="Package\Migrate Comment Attachment Data.PrecedenceConstraints[Constraint]"
+          TopLeft="186.416666666667,122.666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.3333333333333"
+              Start="0,0"
+              End="0,39.8333333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.8333333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="366.4,313.6"
+          Size="366.4,356.8"
+          Id="Package\Migrate Comment Attachment Data"
+          TopLeft="392,118" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

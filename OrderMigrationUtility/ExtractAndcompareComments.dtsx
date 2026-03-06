@@ -1,0 +1,1545 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="7/31/2019 8:08:33 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="USAZITTM02"
+  DTS:CreatorName="GEP\Dhananjaya.Meesala"
+  DTS:DTSID="{96195226-391F-4C9F-A517-D2C1AF8D9E0F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="13.0.4561.14"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="ExtractAndcompareComments"
+  DTS:PackageType="5"
+  DTS:VersionBuild="19"
+  DTS:VersionGUID="{3F2D8F46-4664-4E51-A0D4-233ED291758E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{96E8FFA2-F4E8-4526-BD34-85234278430F}"
+      DTS:ObjectName="Excel Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=E:\Dhananjay\Training4\Outputs\ChevronOrdersCommentsAndAttachmentDataExtract_2019073108.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 1]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{40C48B79-B4B4-41F5-8FDF-54D85AA07FE9}"
+      DTS:ObjectName="Excel Connection Manager 1">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[User::OutpuFileFullPath]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=E:\ChevronElsegundo\Orders\Extract Files\CommentsAndAttachmentsFiles\ChevronOrdersCommentsAndAttachmentDataExtract_201911110830.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{959875AC-A456-4952-8687-8077B6DE355D}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="Replace(Replace(Replace(LEFT((DT_WSTR, 30)GETDATE(), 16),&quot;-&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;),&quot;:&quot;,&quot;&quot;)"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="DateTime">
+      <DTS:VariableValue
+        DTS:DataType="8">201911110830</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B60E58A2-5219-4623-B49D-33FCBDDC539E}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::OutputFolderPath]+ @[User::OutputFileName]+ @[User::DateTime]+&quot;.xlsx&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="OutpuFileFullPath">
+      <DTS:VariableValue
+        DTS:DataType="8">E:\ChevronElsegundo\Orders\Extract Files\CommentsAndAttachmentsFiles\ChevronOrdersCommentsAndAttachmentDataExtract_201911110830.xlsx</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{50A75A04-0364-4762-9E8F-7E174781497B}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;ChevronOrdersCommentsAndAttachmentDataExtract_&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="OutputFileName">
+      <DTS:VariableValue
+        DTS:DataType="8">ChevronOrdersCommentsAndAttachmentDataExtract_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6DD12427-1982-4739-A39C-284A731BE72C}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;E:\\ChevronElsegundo\\Orders\\Extract Files\\CommentsAndAttachmentsFiles\\&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="OutputFolderPath">
+      <DTS:VariableValue
+        DTS:DataType="8">E:\ChevronElsegundo\Orders\Extract Files\CommentsAndAttachmentsFiles\</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BAABD01D-34F7-4B1F-9001-9B529C3444C2}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;E:\\ChevronElsegundo\\Orders\\Extract Files\\Templates\\ChevronOrdersCommentsAndAttachmentDataExtract.xlsx&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TemplateFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">E:\ChevronElsegundo\Orders\Extract Files\Templates\ChevronOrdersCommentsAndAttachmentDataExtract.xlsx</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Create table script"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:Disabled="True"
+      DTS:DTSID="{5483B233-F47A-455A-BB24-6F6ACD1A3897}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create table script"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{364F2EFB-37F8-428A-960C-ED4E355A2E32}"
+          SQLTask:SqlStatementSource="&#xA;DROP TABLE IF EXISTS DBO.MGR_Generic_OrderLineLevelCommentAttachment_Extract_Result&#xA;CREATE table MGR_Generic_OrderLineLevelCommentAttachment_Extract_Result&#xA;(&#xA;SourceOrderNumber nvarchar(max),&#xA;SourceOrderLineNumber nvarchar(max),&#xA;ExtractOrderNumber nvarchar(max),&#xA;ExtractOrderLineNumber nvarchar(max),&#xA;OrderNumberMismatch nvarchar(max),&#xA;OrderLineNumberMismatch nvarchar(max),&#xA;CommentsMismatch nvarchar(max),&#xA;CommentAccessTypeMismatch nvarchar(max),&#xA;CommentCreationDateMismatch nvarchar(max),&#xA;AttachmentFileNameMismatch nvarchar(max),&#xA;CommentUserMismatch nvarchar(max))&#xA;&#xA;DROP TABLE IF EXISTS  DBO.MGR_Generic_OrderCommentAttachmentSetup_Extract_Result&#xA;&#xA;CREATE table MGR_Generic_OrderCommentAttachmentSetup_Extract_Result&#xA;(&#xA;SourceOrderNumber nvarchar(max),&#xA;ExtractOrderNumber nvarchar(max),&#xA;OrderNumberMismatch nvarchar(max),&#xA;CommentsMismatch nvarchar(max),&#xA;CommentAccessTypeMismatch nvarchar(max),&#xA;CommentCreationDateMismatch nvarchar(max),&#xA;AttachmentFileNameMismatch nvarchar(max),&#xA;CommentUserMismatch nvarchar(max))&#xA;&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B975178A-FBE3-40CC-AB06-3A90135A74CD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{364F2EFB-37F8-428A-960C-ED4E355A2E32}"
+          SQLTask:SqlStatementSource="delete from MGR_Generic_OrderLineLevelCommentAttachment_Extract_Result&#xA;delete from MGR_Generic_OrderCommentAttachmentSetup_Extract_Result" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extract Compare Results"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:DelayValidation="True"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{F8D36213-1804-41BD-B41A-B5DFA3AD49AF}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract Compare Results">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Extract Compare Results\Items Comparison results"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DelayValidation="True"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{10538795-73B6-43D9-9342-3930B6987F82}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Items Comparison results"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{364F2EFB-37F8-428A-960C-ED4E355A2E32}"
+              SQLTask:SqlStatementSource="INSERT INTO MGR_Generic_OrderLineLevelCommentAttachment_Extract_Result&#xA;(&#xA;SourceOrderNumber,&#xA;SourceOrderLineNumber,&#xA;ExtractOrderNumber,&#xA;ExtractOrderLineNumber,&#xA;OrderNumberMismatch,&#xA;OrderLineNumberMismatch ,&#xA;CommentsMismatch ,&#xA;CommentAccessTypeMismatch ,&#xA;CommentCreationDateMismatch,&#xA;AttachmentFileNameMismatch ,&#xA;CommentUserMismatch &#xA;)&#xA;SELECT * &#xA;FROM (SELECT&#xA;A.OrderNumber AS SourceOrderNumber&#xA;,A.LINENUMBER AS SourceOrderLineNumber&#xA;,B.OrderNumber AS ExtractOrderNumber&#xA;,B.[Line Number] AS ExtractOrderLineNumber&#xA;,Case When(ISNULL(A.OrderNumber,'')           &lt;&gt; ISNULL(B.OrderNumber,'')         ) Then ISNULL(A.OrderNumber,'')           +'  --&gt;&gt;  '+ ISNULL(B.OrderNumber,'')           Else NULL End As [OrderNumberMismatch]&#xA;,Case When(ISNULL(A.linenumber,'')           &lt;&gt; ISNULL(B.[Line Number],'')         ) Then ISNULL(A.linenumber,'')           +'  --&gt;&gt;  '+ ISNULL(B.[Line Number],'')           Else NULL End As [OrderLineNumberMismatch]&#xA;,Case When(ISNULL(A.Comments,'')            &lt;&gt; ISNULL(B.Comments  ,'')         ) Then ISNULL(A.Comments  ,'')           +'  --&gt;&gt;  '+ ISNULL(B.Comments  ,'')           Else NULL End As [CommentsMismatch]&#xA;,Case When ISNULL(A.CommentAccessType ,'')  &lt;&gt; ISNULL(B.CommentAccessType,'')         Then ISNULL(A.CommentAccessType,'')           +'  --&gt;&gt;  '+ ISNULL(B.CommentAccessType,'')           Else NULL End As [CommentAccessTypeMismatch]&#xA;,Case When((Cast (A.CommentCreationDate AS DATE))  &lt;&gt; (Cast (B.CommentCreationDate AS DATE)) )   Then ISNULL(A.CommentCreationDate ,'')           +'  --&gt;&gt;  '+ ISNULL(B.CommentCreationDate ,'')    Else NULL End As [CommentCreationDateMismatch]&#xA;,Case When(ISNULL(A.FileName ,'')         &lt;&gt; ISNULL(B.AttachmentFileName ,'')        ) Then ISNULL(A.FileName        ,'')  +'  --&gt;&gt;  '+ ISNULL(B.AttachmentFileName ,'')         Else NULL End As AttachmentFileNameMismatch&#xA;,Case When(ISNULL(A.CommentUser,'')  &lt;&gt; ISNULL(B.CommentUser,'') ) Then ISNULL(A.CommentUser,'')  +'  --&gt;&gt;  '+ ISNULL(B.CommentUser,'')  Else NULL End As CommentUserMismatch&#xA;FROM (SELECT ROW_NUMBER()OVER(PARTITION BY OrderNUMBER,LineNumber ORDER BY LineNumber,CommentCreationDate) AS RN,* FROM MGR_Generic_OrderlineLevelCommentAttachmentDump) A&#xA;JOIN (SELECT&#xA;POL.OrderNumber AS OrderNumber&#xA;,POL.LineNumber AS [Line Number]&#xA;,CC.CommentText AS Comments&#xA;,DT.KeyName AS CommentAccessType&#xA;,CC.DateCreated   AS CommentCreationDate&#xA;,ISNULL(S.FileName,'') AS AttachmentFileName&#xA;--,ISNULL(MVG.UserName,ISNULL(P.EmailId,'')) AS CommentUser&#xA;,case when MVG.EmailAddress LIKE '%@chevron%' OR ISNULL(POL.CommentUser,'')='' then MVG.UserName&#xA;else case when  POL.CommentUser=p.EmailId  then p.EmailId&#xA;     else p.FirstName+'.'+p.LastName end end AS CommentUser&#xA;FROM   COM_Comment CC  (NOLOCK) &#xA;LEFT JOIN  COM_COMMENTGROUP CCG  (NOLOCK)  ON CC.CommentGroupID=CCG.CommentGroupID &#xA;LEFT JOIN COM_CommentAttachment CA  (NOLOCK) ON CA.CommentID=CC.CommentID AND CA.isDeleted=0&#xA;LEFT JOIN COM_CommentAccess CCA (NOLOCK)  ON CC.CommentID=CCA.CommentID&#xA;LEFT JOIN MGR_DocumentTypeMaster DT       (NOLOCK)  ON DT.KeyValue = CCA.AccessType AND DT.KeyType = 'CommentAccessType'  AND DT.IsDeleted = 0 &#xA;LEFT JOIN MGR_VW_GETUserName MVG   (NOLOCK) ON CC.CreatedBy=MVG.ContactCode  AND MVG.EmailAddress LIKE '%@chevron%'&#xA;LEFT JOIN PRN_Contacts P  ON P.ContactCode =CC.CreatedBy and p.EmailId not  LIKE '%@chevron%'&#xA;LEFT JOIN STG_FileDetails_NotesAndAttachments S  (NOLOCK) ON S.FileId=CA.FileID AND S.FileContentType&lt;&gt;'-'&#xA;JOIN (SELECT PR.OrderItemID,M.OrderNumber,M.LineNumber,PR.OrderID,M.Comments,M.CommentCreationDate,M.CommentUser&#xA;&#x9;FROM DBO.MGR_Generic_OrderLineLevelCommentAttachmentDump (NOLOCK) M&#xA;&#x9;LEFT JOIN DM_Documents DM  (NOLOCK) ON DM.DocumentNumber=M.OrderNumber AND DM.IsDeleted=0&#xA;&#x9;LEFT JOIN  P2P_OrderItems PR  (NOLOCK) ON DM.DocumentCode=PR.OrderID AND PR.LineNumber=M.LineNumber AND PR.IsDeleted=0) POL&#xA;ON CCG.ObjectID=POL.OrderItemID AND LEFT(POL.Comments,255)=LEFT(CC.CommentText,255)  AND POL.CommentCreationDate=CC.DateCreated&#xA;WHERE   CCG.isdeleted=0 AND CC.isDeleted=0 AND ObjectType='GEP.Cumulus.P2P.Order.lineItem') B&#xA;ON A.OrderNumber=B.OrderNumber  AND B.CommentCreationDate=A.CommentCreationDate  AND A.LINENUMBER=B.[Line Number]&#xA;AND A.COMMENTS=B.Comments and A.FILENAME=B.AttachmentFileName) AS TAB&#xA;where &#xA; ISNULL([OrderNumberMismatch],'') &lt;&gt; ''             &#xA;OR ISNULL([CommentsMismatch],'') &lt;&gt; ''     &#xA;OR ISNULL([CommentAccessTypeMismatch],'') &lt;&gt; ''           &#xA;OR ISNULL([CommentCreationDateMismatch],'') &lt;&gt; ''        &#xA;OR ISNULL(AttachmentFileNameMismatch,'') &lt;&gt; ''           &#xA;OR ISNULL(CommentUserMismatch,'') &lt;&gt; ''  " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Extract Compare Results\Setup Comparison results"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DelayValidation="True"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{04810943-9A4E-44A7-B418-CCAC237B1577}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Setup Comparison results"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{364F2EFB-37F8-428A-960C-ED4E355A2E32}"
+              SQLTask:SqlStatementSource="INSERT INTO MGR_Generic_OrderCommentAttachmentSetup_Extract_Result&#xA;(&#xA;SourceOrderNumber ,&#xA;ExtractOrderNumber ,&#xA;OrderNumberMismatch,&#xA;CommentsMismatch ,&#xA;CommentAccessTypeMismatch ,&#xA;CommentCreationDateMismatch ,&#xA;AttachmentFileNameMismatch ,&#xA;CommentUserMismatch )&#xA;SELECT * FROM (SELECT&#xA;A.OrderNumber AS SourceOrderNumber&#xA;,B.OrderNumber AS ExtractOrderNumber&#xA;,Case When(ISNULL(A.OrderNumber,'')           &lt;&gt; ISNULL(B.OrderNumber,'')         ) Then ISNULL(A.OrderNumber,'')           +'  --&gt;&gt;  '+ ISNULL(B.OrderNumber,'')           Else NULL End As [OrderNumberMismatch]&#xA;,Case When(ISNULL(A.Comments,'')            &lt;&gt; ISNULL(B.Comments  ,'')         ) Then ISNULL(A.Comments  ,'')           +'  --&gt;&gt;  '+ ISNULL(B.Comments  ,'')           Else NULL End As [CommentsMismatch]&#xA;,Case When ISNULL(A.CommentAccessType ,'')  &lt;&gt; ISNULL(B.CommentAccessType,'')         Then ISNULL(A.CommentAccessType,'')           +'  --&gt;&gt;  '+ ISNULL(B.CommentAccessType,'')           Else NULL End As [CommentAccessTypeMismatch]&#xA;,Case When((Cast (A.CommentCreationDate AS DATE))  &lt;&gt; (Cast (B.CommentCreationDate AS DATE)) )   Then ISNULL(A.CommentCreationDate ,'')           +'  --&gt;&gt;  '+ ISNULL(B.CommentCreationDate ,'')    Else NULL End As [CommentCreationDateMismatch]&#xA;,Case When(ISNULL(A.FileName ,'')         &lt;&gt; ISNULL(B.AttachmentFileName ,'')        ) Then ISNULL(A.FileName        ,'')  +'  --&gt;&gt;  '+ ISNULL(B.AttachmentFileName ,'')         Else NULL End As AttachmentFileNameMismatch&#xA;,Case When(ISNULL(A.CommentUser,'')  &lt;&gt; ISNULL(B.CommentUser,'') ) Then ISNULL(A.CommentUser,'')  +'  --&gt;&gt;  '+ ISNULL(B.CommentUser,'')  Else NULL End As CommentUserMismatch&#xA;FROM (SELECT ROW_NUMBER()OVER(PARTITION BY OrderNUMBER ORDER BY CommentCreationDate) AS RN,* FROM MGR_Generic_OrderCommentAttachmentDump) A&#xA;JOIN (SELECT &#xA; PO.OrderNumber AS OrderNumber&#xA;,CC.CommentText AS Comments&#xA;,DT.KeyName AS CommentAccessType&#xA;,CC.DateCreated   AS CommentCreationDate&#xA;,ISNULL(S.FileName,'') AS AttachmentFileName&#xA;--,ISNULL(MVG.UserName,ISNULL(P.EmailId,'')) AS CommentUser&#xA;,case when MVG.EmailAddress LIKE '%@chevron%' OR ISNULL(PO.CommentUser,'')='' then MVG.UserName&#xA;else case when  PO.CommentUser=p.EmailId  then p.EmailId&#xA;     else p.FirstName+'.'+p.LastName end end AS CommentUser&#xA;FROM  COM_Comment CC (NOLOCK) &#xA;LEFT JOIN  COM_COMMENTGROUP (NOLOCK) CCG ON CCG.CommentGroupID=CC.CommentGroupID  AND CC.isDeleted=0 AND CCG.isDeleted=0&#xA;LEFT JOIN COM_CommentAttachment CA (NOLOCK) ON CA.CommentID=CC.CommentID AND CA.isDeleted=0&#xA;LEFT JOIN COM_CommentAccess CCA (NOLOCK)  ON CC.CommentID=CCA.CommentID&#xA;LEFT JOIN MGR_DocumentTypeMaster DT       (NOLOCK)  ON DT.KeyValue = CCA.AccessType AND DT.KeyType = 'CommentAccessType'  AND DT.IsDeleted = 0 &#xA;LEFT JOIN STG_FileDetails_NotesAndAttachments S (NOLOCK) ON S.FileId=CA.FileID  AND  S.FileContentType='-'&#xA;LEFT JOIN MGR_VW_GETUserName MVG  ON CC.CreatedBy=MVG.ContactCode  --AND MVG.EmailAddress LIKE '%@chevron%'&#xA;LEFT JOIN PRN_Contacts P  ON P.ContactCode =CC.CreatedBy --and p.EmailId not  LIKE '%@chevron%'&#xA;JOIN ( select DISTINCT  DM.DocumentCode,M.OrderNumber,M.Comments,M.CommentCreationDate,CommentUser&#xA;&#x9;&#x9;&#x9;from DBO.MGR_Generic_OrderCommentAttachmentDump (NOLOCK) M&#xA;&#x9;&#x9;&#x9;LEFT JOIN DM_Documents DM ON DM.DocumentNumber=M.OrderNumber AND DM.IsDeleted=0) PO&#xA;ON PO.DocumentCode=CCG.ObjectID AND CC.DateCreated=PO.CommentCreationDate AND CC.CommentText=PO.Comments&#xA;where   CCG.isdeleted=0 AND CC.isDeleted=0 AND ObjectType='GEP.Cumulus.P2P.Order' AND ISNULL(CCG.GroupText,'')&lt;&gt;'') B&#xA;ON A.OrderNumber=B.OrderNumber  AND B.CommentCreationDate=A.CommentCreationDate &#xA;AND A.COMMENTS=B.Comments and A.FILENAME=B.AttachmentFileName) AS TAB&#xA;where &#xA; ISNULL([OrderNumberMismatch],'') &lt;&gt; ''             &#xA;OR ISNULL([CommentsMismatch],'') &lt;&gt; ''     &#xA;OR ISNULL([CommentAccessTypeMismatch],'') &lt;&gt; ''           &#xA;OR ISNULL([CommentCreationDateMismatch],'') &lt;&gt; ''        &#xA;OR ISNULL(AttachmentFileNameMismatch,'') &lt;&gt; ''           &#xA;OR ISNULL(CommentUserMismatch,'') &lt;&gt; ''             " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Extract Compare Results.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{CCBCC82E-D13B-4BE7-A5FA-BD758944867E}"
+          DTS:From="Package\Extract Compare Results\Setup Comparison results"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Extract Compare Results\Items Comparison results" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extract Generation"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:DelayValidation="True"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{11E785FA-8761-414B-8751-143F09DE4C00}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract Generation">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Extract Generation\Items Extract Generation"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{1AC999CB-8547-403C-905A-C2BBDEE84C0E}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Items Extract Generation"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Extract Generation\Items Extract Generation\Excel Destination"
+                  componentClassID="Microsoft.ExcelDestination"
+                  contactInfo="Excel Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Excel Destination"
+                  name="Excel Destination"
+                  usesDispositions="true">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">Items$</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 1]"
+                      connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 1]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="Excel Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[OrderNumber]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="OrderNumber"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[OrderNumber]"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[OrderNumber]" />
+                        <inputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[Line Number]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="Line Number"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Line Number]"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[Line Number]" />
+                        <inputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[Comments]"
+                          cachedDataType="nText"
+                          cachedName="Comments"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Comments]"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[Comments]" />
+                        <inputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[CommentAccessType]"
+                          cachedDataType="wstr"
+                          cachedLength="500"
+                          cachedName="CommentAccessType"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[CommentAccessType]"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentAccessType]" />
+                        <inputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[CommentCreationDate]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="CommentCreationDate"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[CommentCreationDate]"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentCreationDate]" />
+                        <inputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[AttachmentFileName]"
+                          cachedDataType="nText"
+                          cachedName="AttachmentFileName"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[AttachmentFileName]"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttachmentFileName]" />
+                        <inputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[CommentUser]"
+                          cachedDataType="wstr"
+                          cachedLength="200"
+                          cachedName="CommentUser"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[CommentUser]"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentUser]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[OrderNumber]"
+                          dataType="wstr"
+                          length="255"
+                          name="OrderNumber" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Line Number]"
+                          dataType="wstr"
+                          length="255"
+                          name="Line Number" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Comments]"
+                          dataType="nText"
+                          name="Comments" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[CommentAccessType]"
+                          dataType="wstr"
+                          length="255"
+                          name="CommentAccessType" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[CommentCreationDate]"
+                          dataType="wstr"
+                          length="255"
+                          name="CommentCreationDate" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[AttachmentFileName]"
+                          dataType="nText"
+                          name="AttachmentFileName" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[CommentUser]"
+                          dataType="wstr"
+                          length="255"
+                          name="CommentUser" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Outputs[Excel Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Excel Destination Error Output"
+                      synchronousInputId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Extract Generation\Items Extract Generation\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Extract Generation\Items Extract Generation\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Extract Generation\Items Extract Generation\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+POL.OrderNumber AS OrderNumber
+,POL.LineNumber AS [Line Number]
+,CC.CommentText AS Comments
+,DT.KeyName AS CommentAccessType
+,CC.DateCreated   AS CommentCreationDate
+,ISNULL(S.FileName,'') AS AttachmentFileName
+--,ISNULL(MVG.UserName,ISNULL(P.EmailId,'')) AS CommentUser
+,case when MVG.EmailAddress LIKE '%@chevron%' OR ISNULL(POL.CommentUser,'')='' then MVG.UserName
+else case when  POL.CommentUser=p.EmailId  then p.EmailId
+     else p.FirstName+'.'+p.LastName end end AS CommentUser
+FROM   COM_Comment CC  (NOLOCK) 
+LEFT JOIN  COM_COMMENTGROUP CCG  (NOLOCK)  ON CC.CommentGroupID=CCG.CommentGroupID 
+LEFT JOIN COM_CommentAttachment CA  (NOLOCK) ON CA.CommentID=CC.CommentID AND CA.isDeleted=0
+LEFT JOIN COM_CommentAccess CCA (NOLOCK)  ON CC.CommentID=CCA.CommentID
+LEFT JOIN MGR_DocumentTypeMaster DT       (NOLOCK)  ON DT.KeyValue = CCA.AccessType AND DT.KeyType = 'CommentAccessType'  AND DT.IsDeleted = 0 
+LEFT JOIN MGR_VW_GETUserName MVG   (NOLOCK) ON CC.CreatedBy=MVG.ContactCode  AND MVG.EmailAddress LIKE '%@chevron%'
+LEFT JOIN PRN_Contacts P  ON P.ContactCode =CC.CreatedBy and p.EmailId not  LIKE '%@chevron%'
+LEFT JOIN STG_FileDetails_NotesAndAttachments S  (NOLOCK) ON S.FileId=CA.FileID AND S.FileContentType&lt;&gt;'-'
+JOIN (SELECT PR.OrderItemID,M.OrderNumber,M.LineNumber,PR.OrderID,M.Comments,M.CommentCreationDate,CommentUser
+	FROM DBO.MGR_Generic_OrderLineLevelCommentAttachmentDump (NOLOCK) M
+	LEFT JOIN DM_Documents DM  (NOLOCK) ON DM.DocumentNumber=M.OrderNumber AND DM.IsDeleted=0
+	LEFT JOIN  P2P_OrderItems PR  (NOLOCK) ON DM.DocumentCode=PR.OrderID AND PR.LineNumber=M.LineNumber AND PR.IsDeleted=0) POL
+ON CCG.ObjectID=POL.OrderItemID AND LEFT(POL.Comments,255)=LEFT(CC.CommentText,255)  AND POL.CommentCreationDate=CC.DateCreated
+WHERE   CCG.isdeleted=0 AND CC.isDeleted=0 AND ObjectType='GEP.Cumulus.P2P.Order.lineItem'</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="{364F2EFB-37F8-428A-960C-ED4E355A2E32}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Backup DB]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[OrderNumber]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[OrderNumber]"
+                          length="50"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[OrderNumber]"
+                          name="OrderNumber"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[Line Number]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Line Number]"
+                          length="50"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[Line Number]"
+                          name="Line Number"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[Comments]"
+                          dataType="nText"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Comments]"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[Comments]"
+                          name="Comments"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentAccessType]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CommentAccessType]"
+                          length="500"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentAccessType]"
+                          name="CommentAccessType"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentCreationDate]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CommentCreationDate]"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentCreationDate]"
+                          name="CommentCreationDate"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttachmentFileName]"
+                          dataType="nText"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttachmentFileName]"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttachmentFileName]"
+                          name="AttachmentFileName"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentUser]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CommentUser]"
+                          length="200"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentUser]"
+                          name="CommentUser"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[OrderNumber]"
+                          dataType="wstr"
+                          length="50"
+                          name="OrderNumber" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Line Number]"
+                          dataType="wstr"
+                          length="50"
+                          name="Line Number" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Comments]"
+                          dataType="nText"
+                          name="Comments" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CommentAccessType]"
+                          dataType="wstr"
+                          length="500"
+                          name="CommentAccessType" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CommentCreationDate]"
+                          dataType="dbTimeStamp"
+                          name="CommentCreationDate" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttachmentFileName]"
+                          dataType="nText"
+                          name="AttachmentFileName" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CommentUser]"
+                          dataType="wstr"
+                          length="431"
+                          name="CommentUser" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[OrderNumber]"
+                          dataType="wstr"
+                          length="50"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[OrderNumber]"
+                          name="OrderNumber" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Line Number]"
+                          dataType="wstr"
+                          length="50"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Line Number]"
+                          name="Line Number" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Comments]"
+                          dataType="nText"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Comments]"
+                          name="Comments" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CommentAccessType]"
+                          dataType="wstr"
+                          length="500"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CommentAccessType]"
+                          name="CommentAccessType" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CommentCreationDate]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CommentCreationDate]"
+                          name="CommentCreationDate" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttachmentFileName]"
+                          dataType="nText"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttachmentFileName]"
+                          name="AttachmentFileName" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CommentUser]"
+                          dataType="wstr"
+                          length="431"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CommentUser]"
+                          name="CommentUser" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Extract Generation\Items Extract Generation.Paths[OLE DB Source Output]"
+                  endId="Package\Extract Generation\Items Extract Generation\Excel Destination.Inputs[Excel Destination Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Extract Generation\Items Extract Generation\OLE DB Source.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Extract Generation\Setup Extract Generation"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{5C20EC4E-44FB-45EF-8F8E-5B43680D0571}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Setup Extract Generation"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Extract Generation\Setup Extract Generation\Excel Destination"
+                  componentClassID="Microsoft.ExcelDestination"
+                  contactInfo="Excel Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Excel Destination"
+                  name="Excel Destination"
+                  usesDispositions="true">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">Setup$</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 1]"
+                      connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 1]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="Excel Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[OrderNumber]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="OrderNumber"
+                          externalMetadataColumnId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[OrderNumber]"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[OrderNumber]" />
+                        <inputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[Comments]"
+                          cachedDataType="nText"
+                          cachedName="Comments"
+                          externalMetadataColumnId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Comments]"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[Comments]" />
+                        <inputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[CommentAccessType]"
+                          cachedDataType="wstr"
+                          cachedLength="500"
+                          cachedName="CommentAccessType"
+                          externalMetadataColumnId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[CommentAccessType]"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentAccessType]" />
+                        <inputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[CommentCreationDate]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="CommentCreationDate"
+                          externalMetadataColumnId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[CommentCreationDate]"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentCreationDate]" />
+                        <inputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[AttachmentFileName]"
+                          cachedDataType="nText"
+                          cachedName="AttachmentFileName"
+                          externalMetadataColumnId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[AttachmentFileName]"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttachmentFileName]" />
+                        <inputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].Columns[CommentUser]"
+                          cachedDataType="wstr"
+                          cachedLength="200"
+                          cachedName="CommentUser"
+                          externalMetadataColumnId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[CommentUser]"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentUser]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[OrderNumber]"
+                          dataType="wstr"
+                          length="255"
+                          name="OrderNumber" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Comments]"
+                          dataType="nText"
+                          name="Comments" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[CommentAccessType]"
+                          dataType="wstr"
+                          length="255"
+                          name="CommentAccessType" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[CommentCreationDate]"
+                          dataType="wstr"
+                          length="255"
+                          name="CommentCreationDate" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[AttachmentFileName]"
+                          dataType="nText"
+                          name="AttachmentFileName" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[CommentUser]"
+                          dataType="wstr"
+                          length="255"
+                          name="CommentUser" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Outputs[Excel Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Excel Destination Error Output"
+                      synchronousInputId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+ PO.OrderNumber AS OrderNumber
+,CC.CommentText AS Comments
+,DT.KeyName AS CommentAccessType
+,CC.DateCreated   AS CommentCreationDate
+,ISNULL(S.FileName,'') AS AttachmentFileName
+--,ISNULL(MVG.UserName,ISNULL(P.EmailId,'')) AS CommentUser
+,case when MVG.EmailAddress LIKE '%@chevron%' OR ISNULL(PO.CommentUser,'')='' then MVG.UserName
+else case when  PO.CommentUser=p.EmailId  then p.EmailId
+     else p.FirstName+'.'+p.LastName end end AS CommentUser
+FROM  COM_Comment CC (NOLOCK) 
+LEFT JOIN  COM_COMMENTGROUP (NOLOCK) CCG ON CCG.CommentGroupID=CC.CommentGroupID  AND CC.isDeleted=0 AND CCG.isDeleted=0
+LEFT JOIN COM_CommentAttachment CA (NOLOCK) ON CA.CommentID=CC.CommentID AND CA.isDeleted=0
+LEFT JOIN COM_CommentAccess CCA (NOLOCK)  ON CC.CommentID=CCA.CommentID
+LEFT JOIN MGR_DocumentTypeMaster DT       (NOLOCK)  ON DT.KeyValue = CCA.AccessType AND DT.KeyType = 'CommentAccessType'  AND DT.IsDeleted = 0 
+LEFT JOIN STG_FileDetails_NotesAndAttachments S (NOLOCK) ON S.FileId=CA.FileID  AND  S.FileContentType='-'
+LEFT JOIN MGR_VW_GETUserName MVG  ON CC.CreatedBy=MVG.ContactCode  --AND MVG.EmailAddress LIKE '%@chevron%'
+LEFT JOIN PRN_Contacts P  ON P.ContactCode =CC.CreatedBy --and p.EmailId not  LIKE '%@chevron%'
+JOIN ( select DISTINCT  DM.DocumentCode,M.OrderNumber,M.Comments,M.CommentCreationDate,M.CommentUser
+			from DBO.MGR_Generic_OrderCommentAttachmentDump (NOLOCK) M
+			LEFT JOIN DM_Documents DM ON DM.DocumentNumber=M.OrderNumber AND DM.IsDeleted=0) PO
+ON PO.DocumentCode=CCG.ObjectID AND CC.DateCreated=PO.CommentCreationDate AND CC.CommentText=PO.Comments
+where   CCG.isdeleted=0 AND CC.isDeleted=0 AND ObjectType='GEP.Cumulus.P2P.Order' AND ISNULL(CCG.GroupText,'')&lt;&gt;''</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="{364F2EFB-37F8-428A-960C-ED4E355A2E32}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Backup DB]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[OrderNumber]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[OrderNumber]"
+                          length="50"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[OrderNumber]"
+                          name="OrderNumber"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[Comments]"
+                          dataType="nText"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Comments]"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[Comments]"
+                          name="Comments"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentAccessType]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CommentAccessType]"
+                          length="500"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentAccessType]"
+                          name="CommentAccessType"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentCreationDate]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CommentCreationDate]"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentCreationDate]"
+                          name="CommentCreationDate"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttachmentFileName]"
+                          dataType="nText"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttachmentFileName]"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttachmentFileName]"
+                          name="AttachmentFileName"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentUser]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CommentUser]"
+                          length="200"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].Columns[CommentUser]"
+                          name="CommentUser"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[OrderNumber]"
+                          dataType="wstr"
+                          length="50"
+                          name="OrderNumber" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Comments]"
+                          dataType="nText"
+                          name="Comments" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CommentAccessType]"
+                          dataType="wstr"
+                          length="500"
+                          name="CommentAccessType" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CommentCreationDate]"
+                          dataType="dbTimeStamp"
+                          name="CommentCreationDate" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttachmentFileName]"
+                          dataType="nText"
+                          name="AttachmentFileName" />
+                        <externalMetadataColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CommentUser]"
+                          dataType="wstr"
+                          length="431"
+                          name="CommentUser" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[OrderNumber]"
+                          dataType="wstr"
+                          length="50"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[OrderNumber]"
+                          name="OrderNumber" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Comments]"
+                          dataType="nText"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Comments]"
+                          name="Comments" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CommentAccessType]"
+                          dataType="wstr"
+                          length="500"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CommentAccessType]"
+                          name="CommentAccessType" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CommentCreationDate]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CommentCreationDate]"
+                          name="CommentCreationDate" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttachmentFileName]"
+                          dataType="nText"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttachmentFileName]"
+                          name="AttachmentFileName" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CommentUser]"
+                          dataType="wstr"
+                          length="431"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CommentUser]"
+                          name="CommentUser" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Extract Generation\Setup Extract Generation.Paths[OLE DB Source Output]"
+                  endId="Package\Extract Generation\Setup Extract Generation\Excel Destination.Inputs[Excel Destination Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Extract Generation\Setup Extract Generation\OLE DB Source.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Extract Generation.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{9A799FCE-FC5C-4EFB-9E28-1FBB7803787B}"
+          DTS:From="Package\Extract Generation\Setup Extract Generation"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Extract Generation\Items Extract Generation" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Template Copy"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:DelayValidation="True"
+      DTS:Description="File System Task"
+      DTS:DTSID="{F549C8C2-9A3B-4FCE-9BD4-709645D7D07D}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Template Copy"
+      DTS:TaskContact="File System Task;Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOverwriteDestFile="True"
+          TaskSourcePath="User::TemplateFilePath"
+          TaskIsSourceVariable="True"
+          TaskDestinationPath="User::OutpuFileFullPath"
+          TaskIsDestinationVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{5BC9CB60-E8D5-4045-83E9-EB5A96145BF3}"
+      DTS:From="Package\Create table script"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Execute SQL Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{7EC02201-0547-4B89-8180-372C2DEB5D58}"
+      DTS:From="Package\Execute SQL Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Extract Compare Results" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{61CDA68D-AACE-4299-B778-B679600EBFC5}"
+      DTS:From="Package\Extract Compare Results"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Template Copy" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{F37A4E6C-F3C3-4DFE-8481-A5DE4065A5EF}"
+      DTS:From="Package\Template Copy"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Extract Generation" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="165,42"
+          Id="Package\Create table script"
+          TopLeft="358,62" />
+        <NodeLayout
+          Size="163,42"
+          Id="Package\Execute SQL Task"
+          TopLeft="379,146" />
+        <NodeLayout
+          Size="199,42"
+          Id="Package\Extract Compare Results\Items Comparison results"
+          TopLeft="38,110" />
+        <NodeLayout
+          Size="199,42"
+          Id="Package\Extract Compare Results\Setup Comparison results"
+          TopLeft="48,35" />
+        <EdgeLayout
+          Id="Package\Extract Compare Results.PrecedenceConstraints[Constraint]"
+          TopLeft="147.5,77">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-10,33"
+              Start="0,0"
+              End="-10,25.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.5"
+                    Point2="0,16.5"
+                    Point3="-4,16.5" />
+                  <mssgle:LineSegment
+                    End="-6,16.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-6,16.5"
+                    Point2="-10,16.5"
+                    Point3="-10,20.5" />
+                  <mssgle:LineSegment
+                    End="-10,25.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="249,207"
+          Size="249,250"
+          Id="Package\Extract Compare Results"
+          TopLeft="626,149" />
+        <NodeLayout
+          Size="197,42"
+          Id="Package\Extract Generation\Items Extract Generation"
+          TopLeft="77,103" />
+        <NodeLayout
+          Size="197,42"
+          Id="Package\Extract Generation\Setup Extract Generation"
+          TopLeft="45,26" />
+        <EdgeLayout
+          Id="Package\Extract Generation.PrecedenceConstraints[Constraint]"
+          TopLeft="143.5,68">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="32,35"
+              Start="0,0"
+              End="32,27.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.5"
+                    Point2="0,17.5"
+                    Point3="4,17.5" />
+                  <mssgle:LineSegment
+                    End="28,17.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="28,17.5"
+                    Point2="32,17.5"
+                    Point3="32,21.5" />
+                  <mssgle:LineSegment
+                    End="32,27.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="279,197"
+          Size="279,240"
+          Id="Package\Extract Generation"
+          TopLeft="996,204" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Template Copy"
+          TopLeft="956,99" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="440.5,104">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="20,42"
+              Start="0,0"
+              End="20,34.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17"
+                    Point2="0,21"
+                    Point3="4,21" />
+                  <mssgle:LineSegment
+                    End="16,21" />
+                  <mssgle:CubicBezierSegment
+                    Point1="16,21"
+                    Point2="20,21"
+                    Point3="20,25" />
+                  <mssgle:LineSegment
+                    End="20,34.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="542,167">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84,107"
+              Start="0,0"
+              End="76.5,107">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="38,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="38,0"
+                    Point2="42,0"
+                    Point3="42,4" />
+                  <mssgle:LineSegment
+                    End="42,103" />
+                  <mssgle:CubicBezierSegment
+                    Point1="42,103"
+                    Point2="42,107"
+                    Point3="46,107" />
+                  <mssgle:LineSegment
+                    End="76.5,107" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="875,274">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="81,-154"
+              Start="0,0"
+              End="73.5,-154">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="36.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="36.5,0"
+                    Point2="40.5,0"
+                    Point3="40.5,-4" />
+                  <mssgle:LineSegment
+                    End="40.5,-150" />
+                  <mssgle:CubicBezierSegment
+                    Point1="40.5,-150"
+                    Point2="40.5,-154"
+                    Point3="44.5,-154" />
+                  <mssgle:LineSegment
+                    End="73.5,-154" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="1031,141">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="86,63"
+              Start="0,0"
+              End="86,55.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.5"
+                    Point2="0,31.5"
+                    Point3="4,31.5" />
+                  <mssgle:LineSegment
+                    End="82,31.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="82,31.5"
+                    Point2="86,31.5"
+                    Point3="86,35.5" />
+                  <mssgle:LineSegment
+                    End="86,55.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Extract Generation\Items Extract Generation">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Extract Generation\Items Extract Generation\OLE DB Source"
+          TopLeft="566,59" />
+        <NodeLayout
+          Size="159,42"
+          Id="Package\Extract Generation\Items Extract Generation\Excel Destination"
+          TopLeft="633,160" />
+        <EdgeLayout
+          Id="Package\Extract Generation\Items Extract Generation.Paths[OLE DB Source Output]"
+          TopLeft="641,101">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="71.5,59"
+              Start="0,0"
+              End="71.5,51.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.5"
+                    Point2="0,29.5"
+                    Point3="4,29.5" />
+                  <mssgle:LineSegment
+                    End="67.5,29.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="67.5,29.5"
+                    Point2="71.5,29.5"
+                    Point3="71.5,33.5" />
+                  <mssgle:LineSegment
+                    End="71.5,51.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Generation\Items Extract Generation\Excel Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Generation\Items Extract Generation\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Extract Generation\Setup Extract Generation">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="159,42"
+          Id="Package\Extract Generation\Setup Extract Generation\Excel Destination"
+          TopLeft="605,193" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Extract Generation\Setup Extract Generation\OLE DB Source"
+          TopLeft="557.5,57.5" />
+        <EdgeLayout
+          Id="Package\Extract Generation\Setup Extract Generation.Paths[OLE DB Source Output]"
+          TopLeft="632.5,99.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="52,93.5"
+              Start="0,0"
+              End="52,86">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,42.75"
+                    Point2="0,46.75"
+                    Point3="4,46.75" />
+                  <mssgle:LineSegment
+                    End="48,46.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="48,46.75"
+                    Point2="52,46.75"
+                    Point3="52,50.75" />
+                  <mssgle:LineSegment
+                    End="52,86" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Generation\Setup Extract Generation\Excel Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Generation\Setup Extract Generation\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

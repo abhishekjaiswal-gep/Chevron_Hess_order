@@ -1,0 +1,14 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="Backup DB"
+  DTS:DTSID="{364F2EFB-37F8-428A-960C-ED4E355A2E32}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=gpag7ej4m0.database.windows.net;User ID=migration_user;Initial Catalog=Chevron;Provider=SQLNCLI11.1;Persist Security Info=True;Auto Translate=False;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2TdZHU1/WUyWPzBCPvSezgAAAAACAAAAAAADZgAAwAAAABAAAAB4LPazd4mwtJWerGYJ0MNrAAAAAASAAACgAAAAEAAAALKLFN9yL82ntNQaNpzPma2IAAAASY8CoBlov6b73DarltUJx6+iek0IA6j3Yy1+ZUq+WmBPoeb5Qw1jO+D/TJG7XmqjCJ3j5v1Ghl00+ZP335yPErFFVz++f12lgbxgmehYSMhr/kIQl/c9o6wcxyK4xkeI/OmRmAm0Q4+1QFQb0//k4UvVNO0hW06HBaMuJX6OAOl6f5ip1KkvIBQAAACC1ONcCYWgRmxrL8KMA+02BmvwnQ==</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
